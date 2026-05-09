@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf7f0" />
+    <title>Local-First Editor · Live Demo</title>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="tabs" role="tablist" aria-label="Demo selector">
+        <button id="tab-live" class="tab active" role="tab" aria-selected="true">Live editor</button>
+        <button id="tab-chaos" class="tab" role="tab" aria-selected="false">Network chaos</button>
+      </nav>
+
+      <section id="panel-live" class="tab-panel active" role="tabpanel" aria-labelledby="tab-live">
+        <div class="toolbar" aria-label="Live session controls">
+          <span class="field">
+            <label>peer id:</label>
+            <code id="peer-id" title="Click to copy">…</code>
+          </span>
+          <span class="field">
+            <label for="connect-to">connect to:</label>
+            <input id="connect-to" placeholder="another peer's id" size="20" />
+            <button id="connect-btn">Connect</button>
+          </span>
+          <span class="spacer"></span>
+          <details id="qr-panel">
+            <summary>📱 Scan to connect</summary>
+            <div id="qr-output"></div>
+          </details>
+        </div>
+
+        <p class="hint">
+          Type below. Open this URL in another tab or scan the QR with a phone
+          to add another peer — edits sync over WebRTC, persist in IndexedDB.
+        </p>
+
+        <div id="editor"></div>
+        <div id="status">disconnected</div>
+      </section>
+
+      <section id="panel-chaos" class="tab-panel" role="tabpanel" aria-labelledby="tab-chaos" hidden>
+        <p class="hint">
+          Two SyncEngines in this page, talking through a chaos network with live
+          latency and packet-drop sliders. Drops break naive broadcast convergence
+          — click <strong>Resync</strong> to fire anti-entropy and reconcile.
+        </p>
+        <div id="chaos-demo-output"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
